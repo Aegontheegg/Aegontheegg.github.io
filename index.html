@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>夏添 (Tian Xia) | 个人主页</title>
+    <!-- 引入外部字体和图标库 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0c4b8e; /* 类似浙大蓝的色调 */
+            --text-main: #333;
+            --text-light: #666;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #eaeaea;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* 头部卡片面板 */
+        .profile-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            background-color: #e0e0e0;
+        }
+
+        .profile-info h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+        }
+
+        .profile-info p {
+            margin: 5px 0;
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        .profile-tags {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background-color: #eaf2fb;
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* 章节样式 */
+        .section-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* 时间线列表 */
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-date {
+            min-width: 160px;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .timeline-content {
+            flex-grow: 1;
+        }
+
+        .timeline-content h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .timeline-content p {
+            margin: 0;
+            color: var(--text-light);
+        }
+
+        ul.award-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        ul.award-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        ul.award-list li:last-child {
+            border-bottom: none;
+        }
+
+        ul.award-list li::before {
+            content: '\f091';
+            font-family: 'FontAwesome';
+            color: #f39c12;
+            margin-right: 15px;
+        }
+
+        .award-date {
+            color: var(--text-light);
+            margin-right: 20px;
+            font-family: monospace;
+            font-size: 1rem;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+                padding: 30px 20px;
+            }
+            .profile-tags {
+                justify-content: center;
+            }
+            .timeline-item {
+                flex-direction: column;
+            }
+            .timeline-date {
+                margin-bottom: 5px;
+            }
+            .section-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- 头部信息 -->
+        <div class="profile-card">
+            <!-- 头像图片：如果需要可以把 src 替换为真实的 Github 相对路径图片，如 "./avatar.jpg" -->
+            <img src="https://avatars.githubusercontent.com/u/129645484?s=400&u=bae01afd8d7fe747254128f7e9cc1dd2d4511cf0&v=4" alt="Avatar" class="profile-avatar">
+
+            <div class="profile-info">
+                <h1>夏添 (Tian Xia)</h1>
+                <p><i class="fas fa-university"></i> 浙江大学 本科生 (2022级)</p>
+                <p><i class="fas fa-map-marker-alt"></i> 浙江省 宁波市</p>
+
+                <div class="profile-tags">
+                    <span class="tag"><i class="fas fa-calendar-day"></i> 2004-02-27</span>
+                    <span class="tag"><i class="fas fa-id-card"></i> 汉族</span>
+                    <!-- 你可以随时在这里添加诸如 Github / Email 的链接标签 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 教育背景 -->
+        <div class="section-card">
+            <h2 class="section-title"><i class="fas fa-graduation-cap"></i> 教育背景</h2>
+            <div class="timeline-item">
+                <div class="timeline-date">2022.09 – 2026.06</div>
+                <div class="timeline-content">
+                    <h3>浙江大学 (Zhejiang University)</h3>
+                    <p>本科在读</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 获奖情况 -->
+        <div class="section-card">
+            <h2 class="section-title"><i class="fas fa-trophy"></i> 荣誉与奖项</h2>
+            <ul class="award-list">
+                <li>
+                    <span class="award-date">2024-2025</span>校设奖学金 浙江大学三等奖学金
+                </li>
+                <li>
+                    <span class="award-date">2024-2025</span>浙江大学 对外交流标兵
+                </li>
+                <li>
+                    <span class="award-date">2024-2025</span>浙江大学 学业优秀标兵
+                </li>
+                <li>
+                    <span class="award-date">2024-2025</span>浙江大学 学业进步标兵
+                </li>
+            </ul>
+        </div>
+
+        <!-- 项目经历 -->
+        <div class="section-card">
+            <h2 class="section-title"><i class="fas fa-project-diagram"></i> 项目与交流经历</h2>
+            <div class="timeline-item">
+                <div class="timeline-date">2025.06 – 2025.07</div>
+                <div class="timeline-content">
+                    <h3>新加坡国立大学 (NUS) 暑期研学项目</h3>
+                    <p>海外学术交流与研学实践</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2025.09 – 2026.01</div>
+                <div class="timeline-content">
+                    <h3>诺基亚（杭州）实习</h3>
+                    <p>实习</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
